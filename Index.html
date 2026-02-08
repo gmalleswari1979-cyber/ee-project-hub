@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EE Project Hub</title>
+
+<style>
+body{
+font-family:'Segoe UI';
+margin:0;
+background:#eef2f7;
+}
+
+/* HEADER */
+header{
+background:linear-gradient(90deg,#00264d,#0055aa);
+color:white;
+padding:18px;
+text-align:center;
+}
+
+/* NAV */
+nav{
+background:#003d80;
+padding:10px;
+text-align:center;
+}
+
+nav button{
+margin:5px;
+padding:10px 18px;
+border:none;
+border-radius:6px;
+background:white;
+cursor:pointer;
+}
+
+nav button:hover{
+background:#ffd700;
+}
+
+/* SECTIONS */
+section{display:none;padding:20px;}
+.active{display:block;}
+
+/* DASHBOARD CARDS */
+.dashboard{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+flex:1;
+min-width:220px;
+cursor:pointer;
+}
+
+/* PROJECT CARDS */
+.project-card{
+background:white;
+padding:15px;
+margin:15px 0;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* INPUT FIELDS */
+input{
+padding:8px;
+width:250px;
+margin-bottom:12px;
+}
+
+/* FILTER */
+select{
+padding:8px;
+margin-right:10px;
+}
+
+/* EXPERT CARD */
+.expert{
+background:white;
+padding:15px;
+margin:15px 0;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* TABS */
+.tab-btn{
+padding:10px;
+margin-right:10px;
+border:none;
+background:#0055aa;
+color:white;
+cursor:pointer;
+border-radius:6px;
+}
+
+.tab-content{display:none;margin-top:15px;}
+.tab-active{display:block;}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>EE Project Hub ⚡</h1>
+</header>
+
+<nav>
+<button onclick="showSection('home')">Home</button>
+<button onclick="showSection('explore')">Explore</button>
+<button onclick="showSection('details')">Project Details</button>
+<button onclick="showSection('experts')">Consult Experts</button>
+<button onclick="showSection('personal')">Student Profile</button>
+</nav>
+
+<!-- HOME DASHBOARD -->
+<section id="home" class="active">
+
+<h2>Home Dashboard</h2>
+
+<img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758"
+width="100%" 
+style="border-radius:10px;margin-bottom:20px;">
+
+<div class="dashboard">
+
+<div class="card" onclick="showSection('explore')">
+<h3>Browse Projects</h3>
+<p>Explore EE projects</p>
+</div>
+
+<div class="card">
+<h3>Upload Project</h3>
+<p>Share your work</p>
+</div>
+
+<div class="card">
+<h3>Ask Doubt</h3>
+<p>Get help from seniors</p>
+</div>
+
+<div class="card" onclick="showSection('experts')">
+<h3>Consult Experts</h3>
+<p>Book sessions</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- EXPLORE PROJECTS -->
+<section id="explore">
+
+<h2>Explore Projects</h2>
+
+<h3>Filters</h3>
+
+<select>
+<option>Subject</option>
+<option>Machines</option>
+<option>Power</option>
+<option>Control</option>
+<option>Electronics</option>
+</select>
+
+<select>
+<option>Semester</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+</select>
+
+<select>
+<option>Difficulty</option>
+<option>Easy</option>
+<option>Medium</option>
+<option>Advanced</option>
+</select>
+
+<div class="project-card">
+<h3>AI Earth Resistance Monitor</h3>
+<p>Author: Senior Student</p>
+<p>⭐ 4.5 Rating</p>
+<button onclick="showSection('details')">View Project</button>
+</div>
+
+</section>
+
+<!-- PROJECT DETAILS -->
+<section id="details">
+
+<h2>Project Detail</h2>
+
+<button class="tab-btn" onclick="openTab('overview')">Overview</button>
+<button class="tab-btn" onclick="openTab('circuit')">Circuit</button>
+<button class="tab-btn" onclick="openTab('model')">3D Model</button>
+<button class="tab-btn" onclick="openTab('discussion')">Discussion</button>
+
+<div id="overview" class="tab-content tab-active">
+<h3>Overview</h3>
+<p>Abstract: Monitoring earth resistance using IoT and AI.</p>
+<p>Tools: Arduino, Sensors, Cloud</p>
+<p>Difficulty: Medium</p>
+</div>
+
+<div id="circuit" class="tab-content">
+<h3>Circuit & Simulation</h3>
+<p>Circuit diagrams and simulation files.</p>
+</div>
+
+<div id="model" class="tab-content">
+<h3>3D Model Viewer</h3>
+<p>3D earth pit model preview.</p>
+</div>
+
+<div id="discussion" class="tab-content">
+<h3>Discussion</h3>
+<p>Students and seniors discussion area.</p>
+</div>
+
+</section>
+
+<!-- CONSULT EXPERTS -->
+<section id="experts">
+
+<h2>Consult Experts</h2>
+
+<div class="expert">
+<h3>Prof. Rajesh Kumar</h3>
+<p>Expertise: Power Systems</p>
+<p>⭐ 4.8</p>
+<p>Available Slots: 4 PM – 6 PM</p>
+<button>Book Session</button>
+</div>
+
+<div class="expert">
+<h3>Senior Student Anil</h3>
+<p>Expertise: Electrical Machines</p>
+<p>⭐ 4.5</p>
+<p>Available Slots: 6 PM – 8 PM</p>
+<button>Book Session</button>
+</div>
+
+</section>
+
+<!-- STUDENT PROFILE -->
+<section id="personal">
+
+<h2>Student Profile</h2>
+
+<div class="project-card">
+
+<label>Name:</label><br>
+<input type="text" placeholder="Enter Name"><br>
+
+<label>Register Number:</label><br>
+<input type="text" placeholder="Enter Register Number"><br>
+
+<label>Email ID:</label><br>
+<input type="email" placeholder="Enter Email ID"><br>
+
+<label>Branch:</label><br>
+<input type="text" placeholder="Enter Branch"><br>
+
+<label>Year:</label><br>
+<input type="text" placeholder="Enter Year"><br>
+
+<button>Submit</button>
+
+</div>
+
+</section>
+
+<script>
+
+function showSection(id){
+let sections=document.querySelectorAll("section");
+sections.forEach(sec=>sec.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function openTab(tabId){
+let tabs=document.querySelectorAll(".tab-content");
+tabs.forEach(tab=>tab.classList.remove("tab-active"));
+document.getElementById(tabId).classList.add("tab-active");
+}
+
+</script>
+
+</body>
+</html>
